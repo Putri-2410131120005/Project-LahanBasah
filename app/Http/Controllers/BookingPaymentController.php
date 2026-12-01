@@ -25,7 +25,9 @@ class BookingPaymentController extends Controller
             'activities.*' => 'required|string|max:150',
             'notes' => 'nullable|string|max:1000',
         ]);
-        $method = $request->validate(['method' => ['nullable', Rule::in(['qris', 'bca', 'bni', 'bri', 'permata', 'mandiri', 'gopay', 'shopeepay'])]])['method'] ?? 'qris';
+        $method = $request->validate(['method' => ['nullable', Rule::in(['qris', 'bca', 'bni', 'bri', 'permata', 'mandiri', 'gopay', 'shopeepay', 'cash', 'bsi', 'btn', 'cimb', 'danamon', 'dana', 'ovo', 'linkaja'])]])['method'] ?? 'qris';
+        abort_if(config('midtrans.is_production') !== false, 403, 'Hanya pengujian.');
+        $localStatus = $method === 'cash' ? 'awaiting_cash' : (in_array($method, ['bsi', 'btn', 'cimb', 'danamon', 'dana', 'ovo', 'linkaja'], true) ? 'simulated' : null);
         $existing = Booking::where('code', $data['code'])->first();
         if ($existing) {
             $this->authorizeBooking($request, $existing);
@@ -37,14 +39,15 @@ class BookingPaymentController extends Controller
             'martapura' => [50000, 1],
         };
         $amount = intdiv($data['visitors'] + $capacity - 1, $capacity) * $price;
-        [$booking, $payment] = DB::transaction(function () use ($data, $amount, $method) {
+        [$booking, $payment] = DB::transaction(function () use ($data, $amount, $method, $localStatus) {
             $booking = new Booking;
-            $booking->forceFill($data + ['total_amount' => $amount, 'status' => 'pending'])->save();
+            $booking->forceFill($data + ['total_amount' => $amount, 'status' => $localStatus ?? 'pending'])->save();
             $payment = new Payment;
-            $payment->forceFill(['booking_id' => $booking->id, 'order_id' => 'LB-' . Str::uuid(), 'method' => $method, 'amount' => $amount, 'status' => 'creating'])->save();
+            $payment->forceFill(['booking_id' => $booking->id, 'order_id' => 'LB-' . Str::uuid(), 'method' => $method, 'amount' => $amount, 'status' => $localStatus ?? 'creating'])->save();
             return [$booking, $payment];
         });
         $request->session()->put('lb_booking_' . $booking->code, true);
+        if ($localStatus !== null) return $this->payload($booking, $payment);
         try {
             $response = $midtrans->charge($payment->order_id, $amount, $method);
             $url = collect($response['actions'] ?? [])->firstWhere('name', 'generate-qr-code')['url'] ?? null;
@@ -70,7 +73,7 @@ class BookingPaymentController extends Controller
         $booking = Booking::where('code', $code)->firstOrFail();
         $this->authorizeBooking($request, $booking);
         $payment = $booking->payments()->firstOrFail();
-        if ($payment->status !== 'paid') {
+        if (!in_array($payment->status, ['paid', 'awaiting_cash', 'simulated'], true)) {
             try {
                 $data = $midtrans->status($payment->order_id);
                 if (!isset($data['gross_amount'], $data['transaction_id']) || !is_numeric($data['gross_amount']) || (float)$data['gross_amount'] !== (float)$payment->amount || ($data['payment_type'] ?? '') !== match ($payment->method) {
@@ -110,6 +113,6 @@ class BookingPaymentController extends Controller
 
     private function payload(Booking $booking, Payment $payment)
     {
-        return response()->json(['code' => $booking->code, 'order_id' => $payment->order_id, 'amount' => $payment->amount, 'status' => $payment->status, 'qr_url' => $payment->qr_url, 'method' => $payment->method, 'va_number' => $payment->va_number, 'biller_code' => $payment->provider_details['biller_code'] ?? null, 'actions' => $payment->provider_details['actions'] ?? [], 'expiry_at' => $this->expiryIso($payment->provider_details['expiry_time'] ?? null), 'failure_reason' => $payment->provider_details['failure_reason'] ?? null, 'ticket_code' => $payment->status === 'paid' ? 'LB-' . $booking->code : null]);
+        return response()->json(['code' => $booking->code, 'order_id' => $payment->order_id, 'amount' => $payment->amount, 'status' => $payment->status, 'qr_url' => $payment->qr_url, 'method' => $payment->method, 'va_number' => $payment->va_number, 'biller_code' => $payment->provider_details['biller_code'] ?? null, 'actions' => $payment->provider_details['actions'] ?? [], 'expiry_at' => $this->expiryIso($payment->provider_details['expiry_time'] ?? null), 'failure_reason' => $payment->provider_details['failure_reason'] ?? null, 'ticket_code' => in_array($payment->status, ['paid', 'awaiting_cash', 'simulated'], true) ? 'LB-' . $booking->code : null]);
     }
 }

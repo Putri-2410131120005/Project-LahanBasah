@@ -31,10 +31,11 @@ const PACKAGES = [
     },
 ];
 
+const SIMULATION_METHODS = ['bsi', 'btn', 'cimb', 'danamon', 'dana', 'ovo', 'linkaja'];
 const ACTIVE_METHODS = ['qris', 'bca', 'bni', 'bri', 'permata', 'mandiri', 'gopay', 'shopeepay'];
 const PAYMENT_METHODS = [
     { id: 'qris', label: 'QRIS', confirm: 'Selesaikan Pembayaran', type: 'qr' },
-    { id: 'cash', label: 'Cash / Tunai', confirm: 'Selesaikan Pembayaran', type: 'cash' },
+    { id: 'cash', label: 'Tunai', confirm: 'Selesaikan Pembayaran', type: 'cash' },
     { id: 'transfer', label: 'Transfer Bank', confirm: 'Pilih Bank', type: 'category' },
     { id: 'bca', label: 'BCA', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'bri', label: 'BRI', confirm: 'Selesaikan Pembayaran', type: 'bank' },
@@ -65,7 +66,7 @@ const findPackage = (id) => PACKAGES.find((item) => item.id === id);
 // Payment credentials are intentionally absent until the gateway is connected.
 const paymentIcon = (type) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${({ qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h4v4h-7z"/>', cash: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>', bank: '<path d="M3 9l9-6 9 6H3zm2 3v6m5-6v6m4-6v6m5-6v6M3 21h18"/>', wallet: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/>' })[type] || ''}</svg>`;
 function methodMark(method) {
-    return `<span class="lb-provider-mark" data-provider="${method.id}">${ACTIVE_METHODS.includes(method.id) ? `<img class="lb-provider-logo" src="/payment-logos/${method.id}.png" alt="" hidden><span class="lb-provider-fallback">${paymentIcon(method.type)}</span>` : paymentIcon(method.type === 'category' ? 'bank' : method.type)}<span class="lb-provider-label">${method.label}</span></span>`;
+    return `<span class="lb-provider-mark" data-provider="${method.id}">${(ACTIVE_METHODS.includes(method.id) || SIMULATION_METHODS.includes(method.id)) ? `<img class="lb-provider-logo" src="/payment-logos/${method.id}.png" alt="" hidden><span class="lb-provider-fallback">${paymentIcon(method.type)}</span>` : paymentIcon(method.type === 'category' ? 'bank' : method.type)}<span class="lb-provider-label">${method.label}</span></span>`;
 }
 function instruction(title, steps) {
     return `<details class="lb-instruction"><summary>${title}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol>${steps.map(step => `<li>${step}</li>`).join('')}</ol></details>`;
@@ -627,7 +628,7 @@ export function setupBookingDemo(planner) {
             <div class="lb-payment-amount">
                 <span>Total pembayaran</span>
                 <strong data-payment-total></strong>
-                <small>Sandbox · Pengujian tanpa dana sungguhan.</small>
+                <small>Mode pengujian — tidak menggunakan uang sungguhan.</small>
             </div>
             <section class="lb-booking-panel lb-payment-panel" aria-labelledby="lb-payment-method-title">
                 <div class="lb-payment-heading">
@@ -635,7 +636,7 @@ export function setupBookingDemo(planner) {
                     <p>Pilih metode pembayaran yang diinginkan.</p>
                 </div>
                 <div class="lb-payment-methods" role="group" aria-label="Metode pembayaran">
-                    ${PAYMENT_METHODS.filter(method => method.id === 'qris').map((method) => `
+                    ${PAYMENT_METHODS.filter(method => ['qris', 'cash'].includes(method.id)).map((method) => `
                         <button type="button" class="button planner-outline"
                             data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">
                             ${methodMark(method)}
@@ -648,19 +649,19 @@ export function setupBookingDemo(planner) {
                     <p>Pilih bank atau dompet digital sesuai kebutuhan.</p>
                     <div class="lb-payment-extra-grid">
                         <div class="lb-method-category"><h5>Transfer Bank</h5><div class="lb-method-choice-grid">
-                            ${PAYMENT_METHODS.filter((method) => method.type === 'bank' && ACTIVE_METHODS.includes(method.id)).map((method) => `
+                            ${PAYMENT_METHODS.filter((method) => method.type === 'bank').map((method) => `
                                 <button type="button" class="button planner-outline"
                                     data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">${methodMark(method)}</button>
                             `).join('')}
                         </div></div>
                         <div class="lb-method-category"><h5>E-Wallet</h5><div class="lb-method-choice-grid">
-                            ${PAYMENT_METHODS.filter((method) => method.type === 'wallet' && ACTIVE_METHODS.includes(method.id)).map((method) => `
+                            ${PAYMENT_METHODS.filter((method) => method.type === 'wallet').map((method) => `
                                 <button type="button" class="button planner-outline"
                                     data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">${methodMark(method)}</button>
                             `).join('')}
                         </div></div>
                     </div>
-                    <p class="lb-qris-alternative">${paymentIcon('qr')}<span>Pengguna DANA, OVO, LinkAja, dan aplikasi lain yang mendukung QRIS dapat memilih QRIS.</span></p>
+                    
                 </div>
                 <div class="lb-payment-details" data-payment-details hidden>
                     <h4 data-payment-method-name></h4>
@@ -699,7 +700,7 @@ export function setupBookingDemo(planner) {
                         </div>
                     </div>
 
-                    <p class="lb-ticket-caption">Tiket pengujian Sandbox · Bukan tiket kunjungan nyata</p>
+                    <p class="lb-ticket-caption">Tiket pengujian — Tidak berlaku untuk kunjungan</p>
                 </div>
 
                 <div class="lb-ticket-downloads">
@@ -889,7 +890,7 @@ export function setupBookingDemo(planner) {
             button.classList.toggle('primary', active);
             button.classList.toggle('planner-outline', !active);
         }
-        const isExtra = Boolean(activeId && activeId !== 'qris');
+        const isExtra = Boolean(activeId && !['qris', 'cash'].includes(activeId));
         moreButton.classList.toggle('primary', isExtra);
         moreButton.classList.toggle('planner-outline', !isExtra);
     }
@@ -913,7 +914,7 @@ export function setupBookingDemo(planner) {
 
     function selectPaymentMethod(id) {
         const method = PAYMENT_METHODS.find((item) => item.id === id);
-        if (!order || order.code || order.remote || order.busy || payment.hidden || !method || !ACTIVE_METHODS.includes(id)) return;
+        if (!order || order.code || order.remote || order.busy || payment.hidden || !method) return;
 
         order.method = method;
         updateMethodButtons(id);
@@ -924,7 +925,7 @@ export function setupBookingDemo(planner) {
 
         paymentDetails.hidden = false;
         paymentFeedback.textContent = '';
-        confirmButton.disabled = !ACTIVE_METHODS.includes(id);
+        confirmButton.disabled = false;
         confirmButton.textContent = 'Buat Pembayaran';
 
         if (method.type === 'category') {
@@ -938,6 +939,11 @@ export function setupBookingDemo(planner) {
             return;
         }
 
+        if (id === 'cash' || SIMULATION_METHODS.includes(id)) {
+            confirmButton.textContent = id === 'cash' ? 'Konfirmasi Bayar di Lokasi' : 'Selesaikan Pengujian';
+            paymentInstructions.innerHTML = id === 'cash' ? '<p>Bayar tunai di lokasi. Tiket pengujian akan berstatus belum dibayar. Tidak ada uang yang ditagihkan.</p>' : '<p>Pengujian metode ' + method.label + '. Tidak terhubung ke Midtrans, tidak ada nomor rekening atau transaksi uang sungguhan.</p>';
+            return;
+        }
         const notice = ACTIVE_METHODS.includes(id) ? '<p class="lb-payment-helper">Tekan Buat Pembayaran untuk memperoleh informasi pembayaran Sandbox.</p>' : '<p class="lb-payment-helper">Metode ini belum tersedia. Jangan mengirim dana.</p>';
         if (method.type === 'qr') {
             paymentInstructions.innerHTML = `<div class="lb-pay-credential">${paymentIcon('qr')}<strong>QRIS</strong><span>Tekan Buat Pembayaran untuk mendapatkan QRIS</span></div>${instruction('Cara pembayaran QRIS', ['Buka aplikasi yang mendukung QRIS.', 'Pindai kode QR transaksi.', 'Periksa nominal dan konfirmasi pembayaran.'])}`;
@@ -1151,7 +1157,8 @@ export function setupBookingDemo(planner) {
         downloadStatus.hidden = true;
         showStep('ticket');
         const banner = ticket.querySelector('.lb-ticket-confirmed');
-        banner.textContent = 'Pembayaran terkonfirmasi · Sandbox';
+        banner.textContent = data.status === 'awaiting_cash' ? 'Belum dibayar — Bayar tunai di lokasi' : data.status === 'simulated' ? 'Pengujian selesai · Tidak ada pembayaran nyata' : 'Pembayaran terkonfirmasi · Sandbox';
+        if (data.status !== 'paid') return;
         const popup = document.createElement('div');
         popup.className = 'lb-payment-success-overlay';
         popup.innerHTML = `<div class="lb-payment-success-box" role="alertdialog" aria-modal="true" aria-label="Pembayaran berhasil"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="#26824e"/><path d="m23 40 12 12 24-25" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pembayaran Berhasil!</h3><p>Pembayaran pengujian telah dikonfirmasi Midtrans.</p><button type="button" class="button primary">Lihat Tiket Digital</button></div>`;
@@ -1177,19 +1184,20 @@ export function setupBookingDemo(planner) {
     }
 
     confirmButton.addEventListener('click', async () => {
-        if (!order?.method || !ACTIVE_METHODS.includes(order.method.id) || payment.hidden || order.code || order.busy) return;
+        if (!order?.method || order.method.type === 'category' || payment.hidden || order.code || order.busy) return;
         if (order.remote?.status === 'failed') { order.remote = null; order.requestCode = crypto.randomUUID(); resetPayment(); selectPaymentMethod(order.method.id); return; }
         if (order.remote) { await checkPayment(); return; }
         const current = order, plan = getPlan();
         current.busy = true; confirmButton.disabled = true;
-        paymentFeedback.textContent = 'Menghubungi Midtrans…';
+        paymentFeedback.textContent = ACTIVE_METHODS.includes(current.method.id) ? 'Menghubungi Midtrans…' : 'Menyimpan pemesanan pengujian…';
         try {
             const departure = [...form.elements.departure.options].find(o => o.dataset.query === plan.departureQuery || o.textContent.trim() === plan.departure.trim());
             const data = await paymentRequest('/booking/payment', { code: current.requestCode, method: current.method.id, customer_name: plan.bookingName, visit_date: plan.date, visitors: plan.visitors, package_code: plan.bookingPackageId, departure: departure?.value, activities: plan.activities, notes: plan.notes || null });
             if (order !== current) return;
             current.remote = data;
             payment.querySelector('[data-payment-total]').textContent = money(data.amount);
-            renderRemote(data);
+            if (['awaiting_cash', 'simulated', 'paid'].includes(data.status) && data.ticket_code) issuePaidTicket(data);
+            else renderRemote(data);
         } catch (e) { if (order === current) paymentFeedback.textContent = e.message || 'Pembayaran belum dapat dibuat. Coba kembali.'; }
         finally { current.busy = false; if (order === current) confirmButton.disabled = false; }
     });

@@ -9,6 +9,20 @@
     <meta name="description"
         content="Jelajahi Pasar Terapung Lok Baintan, budaya Banjar, dan pesona Sungai Martapura. Temukan pengalaman, galeri, dan panduan perjalananmu.">
     <link rel="icon" type="image/png" href="/branding/favicon.png">
+    <!-- Open Graph Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lok Baintan Explorer">
+    <meta property="og:title" content="Lok Baintan Explorer">
+    <meta property="og:description"
+        content="Jelajahi Pasar Terapung Lok Baintan, budaya Banjar, dan pesona Sungai Martapura. Temukan pengalaman, galeri, dan panduan perjalananmu.">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('branding/og-image.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Logo Lok Baintan Explorer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ asset('branding/og-image.png') }}">
     <title>@yield('title') · Lok Baintan Explorer</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

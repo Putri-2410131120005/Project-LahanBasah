@@ -9853,3 +9853,282 @@ footer .footer-invitation p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile layout refinement: desktop rules remain unchanged. */
+@media (max-width: 760px) {
+  .page-content .detail-layout:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .page-content .detail-layout>* {
+    min-width: 0;
+  }
+
+  .page-content .detail-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .page-content .detail-image>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page-content .detail-image>span {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .page-content .detail-copy {
+    padding: 24px 20px;
+  }
+
+  .page-content .detail-copy h2 {
+    font-size: clamp(24px, 6vw, 30px);
+    margin: 8px 0 14px;
+  }
+
+  .page-content .detail-copy>p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .page-content .experience-list {
+    margin: 8px 0 18px;
+  }
+
+  .page-content .experience-list>div {
+    padding: 14px 0;
+    gap: 10px;
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .page-content .experience-list>div>span {
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .page-content .experience-list>div>span>b {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .page-content .detail-copy>.button {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .page-content .detail-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .page-content .detail-tabs button {
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    font-size: 12px;
+    gap: 8px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .page-content :is(.intro, .story-section, .wetland-row, .wetland-intro, .about-lead, .faq-layout, .map-section, .video-feature)>* {
+    min-width: 0;
+  }
+
+  .page-content :is(.gallery-toolbar, .filters) {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page-content .filters button {
+    white-space: normal;
+    min-width: 0;
+  }
+
+  .page-content .map-visual iframe {
+    max-width: 100%;
+  }
+
+  .page-content .developer-team .developer-card {
+    min-width: 0;
+  }
+
+  #travel-planner.modal {
+    width: calc(100% - 16px);
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+  }
+
+  #travel-planner .modal-surface {
+    max-height: calc(100dvh - 16px);
+    overflow-x: hidden;
+  }
+
+  #travel-planner .planner-heading {
+    padding: 24px 56px 16px 16px;
+  }
+
+  #travel-planner .planner-heading h2 {
+    font-size: clamp(24px, 6vw, 30px);
+  }
+
+  #travel-planner .planner-steps.lb-booking-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    margin-top: 12px;
+    white-space: normal;
+  }
+
+  #travel-planner .planner-steps.lb-booking-steps span {
+    font-size: 11px;
+    line-height: 1.4;
+    padding-bottom: 6px;
+    min-width: 0;
+  }
+
+  #travel-planner .planner-form,
+  #travel-planner .plan-result {
+    padding: 16px;
+    min-width: 0;
+  }
+
+  #travel-planner .lb-booking-panel {
+    padding: 12px;
+    min-width: 0;
+  }
+
+  #travel-planner .lb-payment-extra {
+    padding: 10px;
+  }
+
+  #travel-planner .lb-method-category {
+    padding: 10px;
+  }
+
+  #travel-planner .lb-payment-panel .lb-method-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #travel-planner .lb-payment-panel .lb-method-choice-grid .button {
+    min-height: 58px;
+    padding: 8px;
+  }
+
+  #travel-planner .lb-payment-panel .lb-provider-logo {
+    width: min(104px, 100%);
+    height: 34px;
+  }
+
+  #travel-planner .lb-payment-panel .lb-provider-mark {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  #travel-planner .lb-payment-panel .lb-provider-label {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-image {
+    padding: 0;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-confirmed {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 12px;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-card {
+    padding: 15px 14px;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-title h3 {
+    font-size: clamp(20px, 5.5vw, 24px);
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-rows p {
+    font-size: 13px;
+    line-height: 1.55;
+    gap: 8px;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-rows p>span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] [data-ticket="code"] {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-downloads {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #travel-planner [data-booking-screen="ticket"] .lb-ticket-download {
+    min-height: 46px;
+  }
+
+  .lb-music-fab,
+  .lb-music-fab .lb-music-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lb-music-fab {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .page-content .detail-copy {
+    padding-bottom: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-content .detail-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #travel-planner .planner-form,
+  #travel-planner .plan-result {
+    padding: 12px;
+  }
+
+  #travel-planner .lb-payment-panel .lb-method-choice-grid {
+    gap: 6px;
+  }
+}
+
+/* Developer page: keep introductory and project paragraphs centered. */
+.developer-team .developer-intro,
+.developer-team .developer-intro p,
+.developer-team .developer-project-description p {
+  text-align: center !important;
+  text-align-last: center !important;
+  margin-inline: auto;
+}

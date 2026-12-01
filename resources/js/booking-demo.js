@@ -31,6 +31,7 @@ const PACKAGES = [
     },
 ];
 
+const ACTIVE_METHODS = ['qris', 'bca', 'bni', 'bri', 'permata', 'mandiri', 'gopay', 'shopeepay'];
 const PAYMENT_METHODS = [
     { id: 'qris', label: 'QRIS', confirm: 'Selesaikan Pembayaran', type: 'qr' },
     { id: 'cash', label: 'Cash / Tunai', confirm: 'Selesaikan Pembayaran', type: 'cash' },
@@ -39,6 +40,7 @@ const PAYMENT_METHODS = [
     { id: 'bri', label: 'BRI', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'bni', label: 'BNI', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'mandiri', label: 'Mandiri', confirm: 'Selesaikan Pembayaran', type: 'bank' },
+    { id: 'permata', label: 'Permata', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'bsi', label: 'BSI', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'btn', label: 'BTN', confirm: 'Selesaikan Pembayaran', type: 'bank' },
     { id: 'cimb', label: 'CIMB Niaga', confirm: 'Selesaikan Pembayaran', type: 'bank' },
@@ -60,22 +62,29 @@ const money = (amount) => rupiah.format(amount);
 const unit = (item) => item.capacity ? 'per perahu' : 'per orang';
 const findPackage = (id) => PACKAGES.find((item) => item.id === id);
 
-const QR_DEMO = `
-    <svg viewBox="0 0 120 120" width="150" role="img"
-        aria-label="Ilustrasi kode QRIS demo" class="lb-payment-qr">
-        <rect width="120" height="120" fill="#fff"/>
-        <path fill="#173e34" d="M8 8h30v30H8z M82 8h30v30H82z
-            M8 82h30v30H8z M48 8h14v14H48z M65 24h11v18H65z
-            M46 37h15v13H46z M88 46h24v16H88z M10 48h24v11H10z
-            M85 78h13v15H85z M102 94h10v18h-10z
-            M49 86h17v26H49z M70 97h19v13H70z"/>
-        <path fill="#fff" d="M14 14h18v18H14z M88 14h18v18H88z
-            M14 88h18v18H14z"/>
-        <rect x="14" y="48" width="92" height="26" rx="5" fill="#e6ecdf"/>
-        <text x="60" y="66" font-size="15" font-family="sans-serif"
-            font-weight="bold" text-anchor="middle" fill="#173e34">DEMO</text>
-    </svg>
-`;
+// Payment credentials are intentionally absent until the gateway is connected.
+const paymentIcon = (type) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${({ qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h4v4h-7z"/>', cash: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>', bank: '<path d="M3 9l9-6 9 6H3zm2 3v6m5-6v6m4-6v6m5-6v6M3 21h18"/>', wallet: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/>' })[type] || ''}</svg>`;
+function methodMark(method) {
+    return `<span class="lb-provider-mark" data-provider="${method.id}">${ACTIVE_METHODS.includes(method.id) ? `<img class="lb-provider-logo" src="/payment-logos/${method.id}.png" alt="" hidden><span class="lb-provider-fallback">${paymentIcon(method.type)}</span>` : paymentIcon(method.type === 'category' ? 'bank' : method.type)}<span class="lb-provider-label">${method.label}</span></span>`;
+}
+function instruction(title, steps) {
+    return `<details class="lb-instruction"><summary>${title}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol>${steps.map(step => `<li>${step}</li>`).join('')}</ol></details>`;
+}
+
+function paymentGuide(id) {
+    const guides = {
+        bca: [['BCA mobile', ['Buka m-BCA, pilih m-Transfer lalu BCA Virtual Account.', 'Masukkan nomor VA yang ditampilkan.', 'Periksa nama penerima dan nominal, lalu konfirmasi.']], ['ATM BCA', ['Pilih Transaksi Lainnya, Transfer, lalu BCA Virtual Account.', 'Masukkan nomor VA, periksa rincian dan konfirmasi.']]],
+        bri: [['BRImo', ['Buka menu BRIVA.', 'Masukkan nomor BRIVA yang tersedia.', 'Periksa tagihan dan konfirmasi.']], ['ATM BRI', ['Pilih Transaksi Lainnya, Pembayaran, lalu BRIVA.', 'Masukkan nomor BRIVA dan periksa tagihan sebelum konfirmasi.']]],
+        bni: [['Mobile banking BNI', ['Pilih menu Transfer atau Virtual Account Billing sesuai aplikasi.', 'Masukkan nomor VA BNI.', 'Periksa rincian dan konfirmasi.']], ['ATM BNI', ['Pilih Menu Lain, Transfer, lalu Virtual Account Billing.', 'Masukkan nomor VA dan konfirmasi setelah memeriksa tagihan.']]],
+        permata: [['PermataMobile', ['Pilih menu pembayaran atau transfer Virtual Account.', 'Masukkan nomor VA Permata.', 'Periksa nominal dan konfirmasi.']], ['ATM', ['Pilih menu pembayaran atau transfer yang mendukung VA Permata.', 'Masukkan nomor VA, periksa rincian dan konfirmasi.']]],
+        mandiri: [['Livin’ by Mandiri', ['Pilih Bayar dan cari penyedia tagihan sesuai kode perusahaan.', 'Masukkan nomor tagihan.', 'Periksa nominal dan konfirmasi.']], ['ATM Mandiri', ['Pilih Bayar/Beli, kemudian Multipayment.', 'Masukkan kode perusahaan dan nomor tagihan.', 'Periksa rincian dan konfirmasi.']]],
+        gopay: [['GoPay', ['Buka tautan pembayaran atau kode QR yang tersedia.', 'Periksa nama penerima dan nominal.', 'Konfirmasi melalui aplikasi GoPay yang sesuai.']]],
+        shopeepay: [['ShopeePay', ['Buka tautan pembayaran atau kode QR yang tersedia.', 'Periksa rincian pembayaran.', 'Konfirmasi melalui aplikasi ShopeePay.']]],
+        qris: [['QRIS', ['Buka aplikasi pendukung QRIS.', 'Pindai kode QR transaksi.', 'Periksa nominal dan konfirmasi.']]]
+    };
+    const demo = instruction('Cara pembayaran Sandbox', ['Buka <a href="https://docs.midtrans.com/docs/testing-payment-on-sandbox" target="_blank" rel="noopener noreferrer">panduan pengujian resmi Midtrans</a> dan pilih alat sesuai metode pembayaran.', id === 'qris' ? 'Masukkan tautan QRIS transaksi.' : id === 'mandiri' ? 'Masukkan kode perusahaan dan nomor tagihan pada alat Mandiri.' : ['gopay', 'shopeepay'].includes(id) ? 'Gunakan tautan pengujian atau kode QR yang diberikan Midtrans.' : 'Masukkan nomor Virtual Account pada alat pengujian bank.', 'Selesaikan pengujian, kembali ke website dan periksa status. Jangan gunakan dana sungguhan.']);
+    return demo + '<p class="lb-ticket-caption">Panduan berikut untuk transaksi Production. Nama menu dapat berbeda menurut versi aplikasi.</p>' + (guides[id] || []).map(([title, steps]) => instruction(title, steps)).join('');
+}
 
 const ICONS = {
     owner: '<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2z"/>',
@@ -113,7 +122,7 @@ function makeTicketCode() {
         value.toString(16).padStart(8, '0'),
     ).join('').toUpperCase();
 
-    return `LB-DEMO-${suffix}`;
+    return `LB-TEST-${suffix}`;
 }
 
 function installStyles() {
@@ -601,7 +610,7 @@ export function setupBookingDemo(planner) {
         </div>
         <div class="lb-prepayment-action">
             <button type="button" class="button primary" data-booking-start>Lanjut ke Pembayaran</button>
-            <p>Mode demonstrasi. Tidak ada transaksi atau pemesanan sebenarnya.</p>
+            <p>Pembayaran belum aktif. Rencana kunjungan tidak menjamin reservasi.</p>
         </div>
     `);
 
@@ -618,7 +627,7 @@ export function setupBookingDemo(planner) {
             <div class="lb-payment-amount">
                 <span>Total pembayaran</span>
                 <strong data-payment-total></strong>
-                <small>Mode demonstrasi — tidak ada dana yang dikirim atau diterima.</small>
+                <small>Sandbox · Pengujian tanpa dana sungguhan.</small>
             </div>
             <section class="lb-booking-panel lb-payment-panel" aria-labelledby="lb-payment-method-title">
                 <div class="lb-payment-heading">
@@ -626,31 +635,32 @@ export function setupBookingDemo(planner) {
                     <p>Pilih metode pembayaran yang diinginkan.</p>
                 </div>
                 <div class="lb-payment-methods" role="group" aria-label="Metode pembayaran">
-                    ${PAYMENT_METHODS.slice(0, 3).map((method) => `
+                    ${PAYMENT_METHODS.filter(method => method.id === 'qris').map((method) => `
                         <button type="button" class="button planner-outline"
-                            data-payment-method="${method.id}" aria-pressed="false">
-                            ${method.label}
+                            data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">
+                            ${methodMark(method)}
                         </button>
                     `).join('')}
                     <button type="button" class="button planner-outline" data-payment-more
-                        aria-expanded="false" aria-controls="lb-payment-extra">Lainnya</button>
+                        aria-expanded="false" aria-controls="lb-payment-extra">Bank &amp; E-Wallet</button>
                 </div>
                 <div class="lb-payment-extra" id="lb-payment-extra" data-payment-extra hidden>
                     <p>Pilih bank atau dompet digital sesuai kebutuhan.</p>
                     <div class="lb-payment-extra-grid">
                         <div class="lb-method-category"><h5>Transfer Bank</h5><div class="lb-method-choice-grid">
-                            ${PAYMENT_METHODS.filter((method) => method.type === 'bank').map((method) => `
+                            ${PAYMENT_METHODS.filter((method) => method.type === 'bank' && ACTIVE_METHODS.includes(method.id)).map((method) => `
                                 <button type="button" class="button planner-outline"
-                                    data-payment-method="${method.id}" aria-pressed="false">${method.label}</button>
+                                    data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">${methodMark(method)}</button>
                             `).join('')}
                         </div></div>
                         <div class="lb-method-category"><h5>E-Wallet</h5><div class="lb-method-choice-grid">
-                            ${PAYMENT_METHODS.filter((method) => method.type === 'wallet').map((method) => `
+                            ${PAYMENT_METHODS.filter((method) => method.type === 'wallet' && ACTIVE_METHODS.includes(method.id)).map((method) => `
                                 <button type="button" class="button planner-outline"
-                                    data-payment-method="${method.id}" aria-pressed="false">${method.label}</button>
+                                    data-payment-method="${method.id}" aria-label="${method.label}" aria-pressed="false">${methodMark(method)}</button>
                             `).join('')}
                         </div></div>
                     </div>
+                    <p class="lb-qris-alternative">${paymentIcon('qr')}<span>Pengguna DANA, OVO, LinkAja, dan aplikasi lain yang mendukung QRIS dapat memilih QRIS.</span></p>
                 </div>
                 <div class="lb-payment-details" data-payment-details hidden>
                     <h4 data-payment-method-name></h4>
@@ -662,7 +672,7 @@ export function setupBookingDemo(planner) {
             <div class="lb-payment-actions">
                 <button type="button" class="button planner-outline" data-booking-back>Kembali ke Ringkasan</button>
                 <button type="button" class="button primary" data-payment-confirm disabled>
-                    Konfirmasi Pembayaran
+                    Buat Pembayaran
                 </button>
             </div>
         </section>
@@ -670,7 +680,7 @@ export function setupBookingDemo(planner) {
         <section class="plan-result" data-booking-screen="ticket" hidden>
             <div class="lb-ticket">
                 <div class="lb-ticket-image" data-ticket-image>
-                    <p class="lb-ticket-confirmed">✓ Pembayaran terkonfirmasi</p>
+                    <p class="lb-ticket-confirmed">Menunggu konfirmasi pembayaran</p>
 
                     <div class="lb-ticket-card">
                         <div class="lb-ticket-title">
@@ -689,7 +699,7 @@ export function setupBookingDemo(planner) {
                         </div>
                     </div>
 
-                    <p class="lb-ticket-caption">Tiket digital demo · Lok Baintan Explorer</p>
+                    <p class="lb-ticket-caption">Tiket pengujian Sandbox · Bukan tiket kunjungan nyata</p>
                 </div>
 
                 <div class="lb-ticket-downloads">
@@ -700,7 +710,7 @@ export function setupBookingDemo(planner) {
                 <section class="lb-post-ticket" data-post-ticket-actions>
                     <div class="lb-post-ticket-heading">
                         <h4>Kelola rencana perjalananmu</h4>
-                        <p>Tiket demo sudah dibuat. Kamu bisa melihat, menyimpan, atau membagikan rencananya.</p>
+                        <p>Tiket pengujian sudah tersedia. Kamu bisa melihat, menyimpan, atau membagikan rencananya.</p>
                     </div>
                 </section>
             </div>
@@ -729,6 +739,9 @@ export function setupBookingDemo(planner) {
     const savedEdits = [...result.querySelectorAll('[data-saved-edit]')];
 
     const payment = planner.querySelector('[data-booking-screen="payment"]');
+    const showLogo = img => { if (img.matches?.('.lb-provider-logo') && img.naturalWidth > 0) { img.hidden = false; img.nextElementSibling.hidden = true; img.closest('.lb-provider-mark').classList.add('has-logo'); } };
+    payment.addEventListener('load', e => showLogo(e.target), true);
+    payment.querySelectorAll('.lb-provider-logo').forEach(showLogo);
     const paymentDetails = payment.querySelector('[data-payment-details]');
     const paymentInstructions = payment.querySelector('[data-payment-instructions]');
     const paymentFeedback = payment.querySelector('[data-payment-feedback]');
@@ -876,7 +889,7 @@ export function setupBookingDemo(planner) {
             button.classList.toggle('primary', active);
             button.classList.toggle('planner-outline', !active);
         }
-        const isExtra = Boolean(activeId && !PAYMENT_METHODS.slice(0, 3).some((method) => method.id === activeId));
+        const isExtra = Boolean(activeId && activeId !== 'qris');
         moreButton.classList.toggle('primary', isExtra);
         moreButton.classList.toggle('planner-outline', !isExtra);
     }
@@ -885,7 +898,7 @@ export function setupBookingDemo(planner) {
         paymentDetails.hidden = true;
         paymentInstructions.replaceChildren();
         confirmButton.disabled = true;
-        confirmButton.textContent = 'Selesaikan Pembayaran';
+        confirmButton.textContent = 'Buat Pembayaran';
         paymentFeedback.textContent = 'Pilih metode pembayaran untuk melanjutkan.';
         extraMethods.hidden = true;
         moreButton.setAttribute('aria-expanded', 'false');
@@ -900,7 +913,7 @@ export function setupBookingDemo(planner) {
 
     function selectPaymentMethod(id) {
         const method = PAYMENT_METHODS.find((item) => item.id === id);
-        if (!order || order.code || payment.hidden || !method) return;
+        if (!order || order.code || order.remote || order.busy || payment.hidden || !method || !ACTIVE_METHODS.includes(id)) return;
 
         order.method = method;
         updateMethodButtons(id);
@@ -911,8 +924,8 @@ export function setupBookingDemo(planner) {
 
         paymentDetails.hidden = false;
         paymentFeedback.textContent = '';
-        confirmButton.disabled = false;
-        confirmButton.textContent = method.confirm;
+        confirmButton.disabled = !ACTIVE_METHODS.includes(id);
+        confirmButton.textContent = 'Buat Pembayaran';
 
         if (method.type === 'category') {
             extraMethods.hidden = false;
@@ -925,33 +938,15 @@ export function setupBookingDemo(planner) {
             return;
         }
 
+        const notice = ACTIVE_METHODS.includes(id) ? '<p class="lb-payment-helper">Tekan Buat Pembayaran untuk memperoleh informasi pembayaran Sandbox.</p>' : '<p class="lb-payment-helper">Metode ini belum tersedia. Jangan mengirim dana.</p>';
         if (method.type === 'qr') {
-            paymentInstructions.innerHTML = `
-                ${QR_DEMO}
-                <p class="lb-payment-helper">QR ilustrasi untuk demonstrasi. Tidak dapat digunakan untuk membayar.</p>
-                <ol class="lb-payment-instruction-list">
-                    <li>Pastikan rincian pembayaran sesuai.</li>
-                    <li>Pilih selesaikan untuk menerbitkan tiket demonstrasi.</li>
-                </ol>
-            `;
+            paymentInstructions.innerHTML = `<div class="lb-pay-credential">${paymentIcon('qr')}<strong>QRIS</strong><span>Tekan Buat Pembayaran untuk mendapatkan QRIS</span></div>${instruction('Cara pembayaran QRIS', ['Buka aplikasi yang mendukung QRIS.', 'Pindai kode QR transaksi.', 'Periksa nominal dan konfirmasi pembayaran.'])}`;
         } else if (method.type === 'cash') {
-            paymentInstructions.innerHTML = `
-                <p><strong>Cash / Tunai</strong></p>
-                <p>Pembayaran tunai dilakukan langsung kepada petugas di lokasi pada layanan nyata.</p>
-                <p class="lb-payment-helper">Dalam website pembelajaran ini, tombol selesai hanya menerbitkan tiket demo tanpa pembayaran.</p>
-            `;
+            paymentInstructions.innerHTML = `${notice}${instruction('Pembayaran di lokasi', ['Hubungi petugas untuk memastikan ketersediaan.', 'Bayar kepada petugas resmi.', 'Tunggu konfirmasi penerimaan dana.'])}`;
         } else if (method.type === 'wallet') {
-            paymentInstructions.innerHTML = `
-                <p><strong>E-Wallet:</strong> ${method.label}</p>
-                <p>Periksa nama penyedia dan nominal pembayaran sebelum melanjutkan.</p>
-                <p class="lb-payment-helper">Tidak terhubung dengan aplikasi ${method.label} dan tidak memotong saldo.</p>
-            `;
+            paymentInstructions.innerHTML = `<div class="lb-pay-credential">${methodMark(method)}<span>Tautan pembayaran</span></div>${notice}${instruction('Cara pembayaran ' + method.label, ['Buka tautan pembayaran resmi saat tersedia.', 'Periksa nominal dan identitas penerima.', 'Konfirmasi melalui aplikasi penyedia.'])}`;
         } else if (method.type === 'bank') {
-            paymentInstructions.innerHTML = `
-                <p><strong>Bank yang dipilih:</strong> ${method.label}</p>
-                <p>Metode transfer bank dipilih. Nomor rekening hanya tersedia setelah integrasi pembayaran resmi.</p>
-                <p class="lb-payment-helper">Tidak tersedia rekening tujuan dan tidak ada dana yang ditransfer pada mode demo ini.</p>
-            `;
+            paymentInstructions.innerHTML = `<div class="lb-pay-credential">${methodMark(method)}<strong>${id === 'mandiri' ? 'Kode pembayaran tagihan' : 'Nomor Virtual Account'}</strong><span>Belum tersedia</span><button type="button" class="button planner-outline" disabled>Salin nomor</button></div>${notice}${instruction('Mobile Banking', ['Buka aplikasi bank.', 'Pilih menu pembayaran sesuai jenis tagihan.', 'Masukkan nomor pembayaran resmi.', 'Periksa nominal dan konfirmasi.'])}${instruction('ATM', ['Pilih menu pembayaran yang sesuai.', 'Masukkan nomor pembayaran resmi.', 'Periksa nominal dan konfirmasi.'])}`;
         }
     }
 
@@ -1063,6 +1058,9 @@ export function setupBookingDemo(planner) {
             total: money(price.total),
             method: null,
             code: null,
+            requestCode: crypto.randomUUID(),
+            remote: null,
+            busy: false,
         };
 
         payment.querySelector('[data-payment-summary]').textContent =
@@ -1077,26 +1075,125 @@ export function setupBookingDemo(planner) {
         button.addEventListener('click', () => selectPaymentMethod(button.dataset.paymentMethod));
     }
 
-    confirmButton.addEventListener('click', () => {
-        if (!order?.method || payment.hidden || order.code) return;
+    async function paymentRequest(url, body) {
+        const response = await fetch(url, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }, ...(body ? { body: JSON.stringify(body) } : {}) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Pembayaran belum dapat diproses.');
+        return data;
+    }
 
-        order.code = makeTicketCode();
+    function refreshCountdown() {
+        const el = paymentInstructions.querySelector('[data-lb-expiry]');
+        if (!el) return;
+        const left = Math.max(0, Math.ceil((Number(el.dataset.lbExpiry) - Date.now()) / 1000));
+        const h = String(Math.floor(left / 3600)).padStart(2, '0');
+        const m = String(Math.floor(left % 3600 / 60)).padStart(2, '0');
+        const sec = String(left % 60).padStart(2, '0');
+        el.textContent = left ? `${h}:${m}:${sec}` : 'Batas waktu tercapai — periksa status';
+    }
+    setInterval(refreshCountdown, 1000);
+    function renderRemote(data) {
+        paymentInstructions.replaceChildren();
+        const panel = document.createElement('div');
+        panel.className = 'lb-pay-credential';
+        const label = document.createElement('strong');
+        label.textContent = data.order_id;
+        const provider = PAYMENT_METHODS.find(m => m.id === data.method);
+        if (provider) panel.insertAdjacentHTML('beforeend', methodMark(provider));
+        panel.append(label);
+        if (data.status === 'pending' && data.expiry_at && Number.isFinite(Date.parse(data.expiry_at))) {
+            const expiry = document.createElement('div'); expiry.className = 'lb-payment-expiry';
+            const heading = document.createElement('span'); heading.textContent = 'Sisa waktu pembayaran';
+            const counter = document.createElement('strong'); counter.dataset.lbExpiry = String(Date.parse(data.expiry_at));
+            const date = document.createElement('small'); date.textContent = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Makassar' }).format(new Date(data.expiry_at)) + ' WITA';
+            expiry.append(heading, counter, date); panel.append(expiry);
+        }
+        if (data.status === 'failed') {
+            const msg = document.createElement('p'); msg.className = 'lb-payment-failed';
+            msg.textContent = data.failure_reason === 'expire' ? 'Pembayaran kedaluwarsa. Silakan buat pembayaran baru.' : 'Pembayaran tidak berhasil. Silakan coba kembali.';
+            panel.append(msg);
+        }
+        if (data.qr_url && data.status === 'pending') {
+            const qr = document.createElement('img');
+            qr.src = data.qr_url; qr.alt = 'QRIS pembayaran Sandbox'; qr.className = 'lb-payment-qr';
+            qr.width = 250; qr.height = 250;
+            panel.append(qr);
+            const copy = document.createElement('button');
+            copy.type = 'button'; copy.className = 'button planner-outline'; copy.textContent = 'Salin tautan QRIS';
+            copy.onclick = async () => { try { await navigator.clipboard.writeText(data.qr_url); copy.textContent = 'Tautan disalin'; } catch { paymentFeedback.textContent = 'Salin alamat gambar QR melalui browser.'; } };
+            panel.append(copy);
+        }
+        if (data.va_number && data.status === 'pending') {
+            for (const [name, value] of [['Kode perusahaan', data.biller_code], [data.biller_code ? 'Nomor tagihan' : 'Nomor Virtual Account', data.va_number]]) {
+                if (!value) continue;
+                const text = document.createElement('strong'); text.textContent = name + ': ' + value; panel.append(text);
+                const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'button planner-outline'; copy.textContent = 'Salin ' + name;
+                copy.onclick = async () => { try { await navigator.clipboard.writeText(value); copy.textContent = 'Disalin'; } catch { paymentFeedback.textContent = 'Salin nomor secara manual.'; } }; panel.append(copy);
+            }
+        }
+        if (['gopay', 'shopeepay'].includes(data.method) && data.status === 'pending') {
+            for (const action of data.actions || []) {
+                if (!['deeplink-redirect', 'generate-qr-code'].includes(action.name)) continue;
+                let url; try { url = new URL(action.url); } catch { continue; }
+                if (url.protocol !== 'https:') continue;
+                const a = document.createElement('a'); a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'button planner-outline'; a.textContent = action.name === 'generate-qr-code' ? 'Buka QR pembayaran' : 'Buka pembayaran ' + order.method.label; panel.append(a);
+            }
+        }
+        paymentInstructions.append(panel); refreshCountdown();
+        if (data.status === 'pending') paymentInstructions.insertAdjacentHTML('beforeend', paymentGuide(data.method || order.method.id));
+        paymentFeedback.textContent = data.status === 'failed' ? 'Pembayaran berakhir atau ditolak. Kamu dapat membuat pembayaran baru.' : data.status === 'unknown' || !(data.qr_url || data.va_number || data.actions?.length) ? 'Transaksi belum dapat dipastikan. Periksa status sebelum membuat pembayaran lain.' : 'Menunggu pembayaran.';
+        confirmButton.textContent = data.status === 'failed' ? 'Buat Pembayaran Baru' : 'Periksa Status Pembayaran';
+    }
 
-        writeFields(ticket, 'data-ticket', {
-            title: order.title,
-            group: order.group,
-            owner: order.owner,
-            schedule: order.schedule,
-            destination: order.destination,
-            meeting: order.meeting,
-            code: order.code,
-            method: order.method.label,
-            total: order.total,
-        });
-
+    function issuePaidTicket(data) {
+        order.code = data.ticket_code;
+        writeFields(ticket, 'data-ticket', { title: order.title, group: order.group, owner: order.owner, schedule: order.schedule, destination: order.destination, meeting: order.meeting, code: order.code, method: order.method.label, total: money(data.amount) });
         downloadStatus.hidden = true;
         showStep('ticket');
+        const banner = ticket.querySelector('.lb-ticket-confirmed');
+        banner.textContent = 'Pembayaran terkonfirmasi · Sandbox';
+        const popup = document.createElement('div');
+        popup.className = 'lb-payment-success-overlay';
+        popup.innerHTML = `<div class="lb-payment-success-box" role="alertdialog" aria-modal="true" aria-label="Pembayaran berhasil"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="#26824e"/><path d="m23 40 12 12 24-25" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pembayaran Berhasil!</h3><p>Pembayaran pengujian telah dikonfirmasi Midtrans.</p><button type="button" class="button primary">Lihat Tiket Digital</button></div>`;
+        planner.append(popup);
+        const close = popup.querySelector('button');
+        close.onclick = () => { popup.remove(); ticket.querySelector('h3')?.focus(); };
+        popup.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); close.focus(); } if (e.key === 'Escape') { e.stopPropagation(); popup.remove(); } });
+        close.focus();
+    }
+
+    async function checkPayment() {
+        if (!order?.remote || order.busy || order.code || payment.hidden) return;
+        const current = order;
+        current.busy = true; confirmButton.disabled = true;
+        try {
+            const data = await paymentRequest('/booking/payment/' + encodeURIComponent(current.remote.code));
+            if (order !== current) return;
+            current.remote = data;
+            if (data.status === 'paid' && data.ticket_code) issuePaidTicket(data);
+            else renderRemote(data);
+        } catch (e) { if (order === current) paymentFeedback.textContent = 'Status belum dapat diperiksa. Coba lagi.'; }
+        finally { current.busy = false; if (order === current) confirmButton.disabled = false; }
+    }
+
+    confirmButton.addEventListener('click', async () => {
+        if (!order?.method || !ACTIVE_METHODS.includes(order.method.id) || payment.hidden || order.code || order.busy) return;
+        if (order.remote?.status === 'failed') { order.remote = null; order.requestCode = crypto.randomUUID(); resetPayment(); selectPaymentMethod(order.method.id); return; }
+        if (order.remote) { await checkPayment(); return; }
+        const current = order, plan = getPlan();
+        current.busy = true; confirmButton.disabled = true;
+        paymentFeedback.textContent = 'Menghubungi Midtrans…';
+        try {
+            const departure = [...form.elements.departure.options].find(o => o.dataset.query === plan.departureQuery || o.textContent.trim() === plan.departure.trim());
+            const data = await paymentRequest('/booking/payment', { code: current.requestCode, method: current.method.id, customer_name: plan.bookingName, visit_date: plan.date, visitors: plan.visitors, package_code: plan.bookingPackageId, departure: departure?.value, activities: plan.activities, notes: plan.notes || null });
+            if (order !== current) return;
+            current.remote = data;
+            payment.querySelector('[data-payment-total]').textContent = money(data.amount);
+            renderRemote(data);
+        } catch (e) { if (order === current) paymentFeedback.textContent = e.message || 'Pembayaran belum dapat dibuat. Coba kembali.'; }
+        finally { current.busy = false; if (order === current) confirmButton.disabled = false; }
     });
+    setInterval(() => { if (planner.open && order?.remote?.status === 'pending') checkPayment(); }, 8000);
 
     // The original controls and their listeners remain intact, but are placed after the ticket.
     actions.querySelector('[data-view-plan]')?.addEventListener('click', () => {

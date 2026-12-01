@@ -48,14 +48,14 @@ class SitePagesTest extends TestCase
             ->assertSee('Keselamatan dan etika kunjungan');
     }
 
-    public function test_developer_team_has_exactly_three_editable_placeholder_profiles(): void
+    public function test_developer_team_has_exactly_three_member_profiles(): void
     {
         $response = $this->get(route('developers'))
             ->assertOk()
-            ->assertSee('Tim Pengembang Lok Baintan Explorer')
-            ->assertSee('Nama anggota 1 (placeholder)')
-            ->assertSee('Nama anggota 2 (placeholder)')
-            ->assertSee('Nama anggota 3 (placeholder)');
+            ->assertSee('Di Balik Lok Baintan Explorer')
+            ->assertSee('Fatimah Az Zahra')
+            ->assertSee('Putri Fatimatul Amalia')
+            ->assertSee('Nur Laily Azkiya');
 
         $this->assertSame(3, substr_count($response->getContent(), 'class="developer-card"'));
     }
@@ -69,7 +69,7 @@ class SitePagesTest extends TestCase
             ['wetlands', 'Pesona Lahan Basah: Kehidupan yang Mengalir Bersama Sungai'],
             ['gallery', 'Galeri Pesona Lok Baintan'],
             ['guide', 'Panduan Berkunjung ke Lok Baintan'],
-            ['developers', 'Tim Pengembang Lok Baintan Explorer'],
+            ['developers', 'Di Balik Lok Baintan Explorer'],
         ];
     }
 

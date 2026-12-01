@@ -140,7 +140,7 @@ function initializePage() {
         });
     }
     const syncOrganismCardHeights = (grid) => {
-        if (!grid) return;
+        if (!grid || grid.closest('.page-lahan-basah')) return;
         const cards = $$('[data-organism-card]', grid);
         cards.forEach((card) => {
             card.style.minHeight = '';
@@ -172,7 +172,7 @@ function initializePage() {
                     item.classList.toggle('is-open', active);
                     control?.setAttribute('aria-expanded', String(active));
                     if (control) {
-                        control.textContent = active
+                        (control.querySelector('[data-organism-label]') || control).textContent = active
                             ? 'Tampilkan Lebih Sedikit'
                             : 'Lihat Selengkapnya';
                     }

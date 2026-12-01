@@ -274,7 +274,7 @@ class PageController extends Controller
             [
                 'name' => 'Nipah',
                 'category' => 'Flora pesisir & tepian perairan',
-                'image' => $images['tropical'],
+                'image' => 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Nypa_fruticans_with_fruits_%28Bohol%2C_Philippines%29.jpg',
                 'description' => 'Nipah merupakan tumbuhan beradaptasi pada lingkungan berair atau payau. Pola pertumbuhannya menggambarkan hubungan vegetasi pesisir dengan aliran air, namun kehadirannya di Lok Baintan perlu konfirmasi lapangan.',
                 'details' => [
                     'Nipah adalah palma yang tumbuh pada lingkungan basah, terutama wilayah tepian air yang dipengaruhi genangan atau kadar garam tertentu. Daunnya panjang dan tumbuh berumpun.',
@@ -285,7 +285,7 @@ class PageController extends Controller
             [
                 'name' => 'Ikan air tawar',
                 'category' => 'Fauna sungai',
-                'image' => $images['river'],
+                'image' => 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Rasboratornieri2.jpg',
                 'description' => 'Ikan dan organisme air menjadi bagian dari jaring kehidupan sungai. Identitas spesies setempat sebaiknya dikonfirmasi melalui observasi atau sumber ilmiah sebelum dicantumkan sebagai fakta lokasi.',
                 'details' => [
                     'Ikan air tawar bergantung pada kualitas air, ketersediaan makanan, tempat berlindung, dan kondisi tepian sungai. Setiap perubahan pada habitat perairan dapat memengaruhi cara organisme tumbuh dan mencari makan.',
@@ -296,7 +296,7 @@ class PageController extends Controller
             [
                 'name' => 'Burung air',
                 'category' => 'Fauna lahan basah',
-                'image' => $images['panorama'],
+                'image' => 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Egretta_garzetta_%28Little_Egret%29_Kuntul_kecil.jpg',
                 'description' => 'Burung yang mencari makan di tepian dapat menunjukkan kesehatan habitat dan ketersediaan makanan. Penampakan spesies berbeda mengikuti musim, cuaca, dan kondisi sungai.',
                 'details' => [
                     'Burung air adalah kelompok burung yang bergantung pada perairan, tepian, rawa, atau habitat basah untuk mencari makan, beristirahat, atau berkembang biak. Bentuk paruh dan kaki pada beberapa jenis membantu mereka beradaptasi dengan lingkungan tersebut.',
@@ -316,13 +316,18 @@ class PageController extends Controller
                 'image' => $images['panorama'],
                 'image_alt' => 'Bentang hijau di sepanjang Sungai Martapura',
                 'sections' => [
-                    ['title' => 'Apa yang dimaksud lahan basah?', 'body' => 'Lahan basah adalah wilayah yang dipengaruhi keberadaan air, baik secara tetap maupun musiman. Rawa, tepian sungai, genangan, dan dataran banjir memiliki tanah, tumbuhan, serta hewan yang beradaptasi dengan kondisi basah.'],
-                    ['title' => 'Satu sistem yang saling terhubung', 'body' => 'Sungai Martapura tidak berdiri sendiri. Alirannya berhubungan dengan tepian, vegetasi, permukiman, kebun, dan jalur air lain di Kalimantan Selatan. Ketika air membawa sedimen atau sampah, dampaknya dapat dirasakan oleh bagian ekosistem yang lain.'],
-                    ['title' => 'Fungsi bagi masyarakat', 'body' => 'Lahan basah membantu menyimpan air, menyediakan ruang bagi organisme, dan mendukung kegiatan ekonomi di tepian sungai. Di Lok Baintan, hubungan itu terlihat dari pasar terapung, kebun, transportasi air, serta permukiman yang mengikuti karakter sungai.'],
+                    ['title' => 'Apa yang dimaksud lahan basah?', 'body' => 'Lahan basah adalah wilayah yang dipengaruhi keberadaan air, baik secara tetap maupun musiman. Rawa, tepian sungai, genangan, dan dataran banjir memiliki tanah, tumbuhan, serta hewan yang beradaptasi dengan kondisi basah.', 'additional' => ['Dalam pengertian Konvensi Lahan Basah, cakupan lahan basah juga meliputi perairan alami dan buatan. Ciri pentingnya bukan sekadar adanya air, melainkan pengaruh air terhadap kondisi habitat. Karena itu, sungai dan kawasan tepiannya dapat dipelajari sebagai bagian dari bentang lahan basah.']],
+                    ['title' => 'Satu sistem yang saling terhubung', 'body' => 'Sungai Martapura tidak berdiri sendiri. Alirannya berhubungan dengan tepian, vegetasi, permukiman, kebun, dan jalur air lain di Kalimantan Selatan. Ketika air membawa sedimen atau sampah, dampaknya dapat dirasakan oleh bagian ekosistem yang lain.', 'additional' => ['Sebagai contoh, vegetasi tepian memberikan tempat berlindung bagi organisme, sedangkan aliran air menghubungkan habitat tersebut dengan bagian sungai lainnya. Perubahan pada satu bagian perlu dipahami bersama kondisi bagian lain, bukan sebagai kejadian yang terpisah.']],
+                    ['title' => 'Fungsi bagi masyarakat', 'body' => 'Lahan basah membantu menyimpan air, menyediakan ruang bagi organisme, dan mendukung kegiatan ekonomi di tepian sungai. Di Lok Baintan, hubungan itu terlihat dari pasar terapung, kebun, transportasi air, serta permukiman yang mengikuti karakter sungai.', 'additional' => ['Manfaat lahan basah meliputi penyediaan air, pangan, habitat keanekaragaman hayati, dan pengaturan banjir. Manfaat ini dikenal sebagai jasa ekosistem. Di lingkungan sungai, pemanfaatan oleh manusia perlu memperhatikan kemampuan ekosistem untuk tetap menjalankan fungsinya.']],
                 ],
                 'insight' => 'Air yang terlihat tenang tetap bekerja sebagai bagian dari sistem: menghubungkan habitat, membawa material, dan menyediakan ruang bagi aktivitas manusia.',
                 'connection' => 'Pasar Terapung Lok Baintan tumbuh di atas sungai yang menjadi ruang pertemuan. Jukung pedagang, perjalanan menuju pasar, dan hasil kebun menunjukkan bahwa kesehatan Sungai Martapura berhubungan langsung dengan kehidupan ekonomi dan budaya Banjar.',
                 'challenge' => 'Perubahan tata guna lahan, sampah, dan pencemaran dapat mengurangi kualitas tepian serta mengganggu organisme air. Pengamatan lokal perlu dilengkapi data lapangan sebelum kondisi tertentu disimpulkan sebagai fakta kawasan.',
+                'references' => [
+                    ['title' => 'The importance of wetlands', 'publisher' => 'Convention on Wetlands', 'description' => 'Fungsi dan manfaat ekosistem lahan basah.', 'url' => 'https://www.ramsar.org/about/our-mission/importance-wetlands'],
+                    ['title' => 'The wise use of wetlands', 'publisher' => 'Convention on Wetlands', 'description' => 'Prinsip pemanfaatan dan pelestarian lahan basah.', 'url' => 'https://www.ramsar.org/about/our-mission/wise-use-wetlands'],
+                    ['title' => 'Eksotika Pasar Terapung Lok Baintan', 'publisher' => 'Dinas Kebudayaan Kepemudaan Olahraga dan Pariwisata Kabupaten Banjar', 'description' => 'Perdagangan tradisional dan akses menuju pasar terapung.', 'url' => 'https://disbudporapar.banjarkab.go.id/eksotika-pasar-terapung-lok-baintan/'],
+                ],
                 'conclusion' => 'Sungai Martapura adalah bagian dari lingkungan lahan basah sekaligus ruang hidup. Menjaganya berarti menjaga habitat, jalur mobilitas, dan keberlanjutan kehidupan masyarakat Lok Baintan.',
             ],
             [
@@ -334,13 +339,18 @@ class PageController extends Controller
                 'image' => $images['klotok'],
                 'image_alt' => 'Klotok melintas di Sungai Martapura',
                 'sections' => [
-                    ['title' => 'Jalur transportasi yang beradaptasi', 'body' => 'Jukung dan klotok menyesuaikan diri dengan karakter perairan. Keduanya dapat digunakan untuk membawa orang, barang, dan hasil kebun melalui jalur yang menghubungkan kampung-kampung tepian sungai.'],
-                    ['title' => 'Ruang sosial dan perdagangan', 'body' => 'Perjalanan sungai mempertemukan warga, pedagang, keluarga, dan pengunjung. Pasar terapung memperlihatkan bagaimana fungsi transportasi dan perdagangan dapat berlangsung dalam ruang yang sama.'],
-                    ['title' => 'Perubahan dan keberlanjutan', 'body' => 'Jalan darat dan kendaraan modern memperluas pilihan mobilitas, tetapi tidak menghapus nilai sungai bagi kawasan tepian air. Keselamatan pelayaran, akses yang adil, dan kualitas lingkungan perlu dijaga bersama.'],
+                    ['title' => 'Jalur transportasi yang beradaptasi', 'body' => 'Jukung dan klotok menyesuaikan diri dengan karakter perairan. Keduanya dapat digunakan untuk membawa orang, barang, dan hasil kebun melalui jalur yang menghubungkan kampung-kampung tepian sungai.', 'additional' => ['Jukung merupakan perahu tradisional tanpa mesin, sedangkan kelotok menggunakan mesin. Perbedaan cara penggerak ini memengaruhi kebutuhan tenaga, penggunaan bahan bakar, serta cara mengatur perjalanan. Pemilihan sarana transportasi perlu mempertimbangkan tujuan, kondisi air, dan keselamatan penumpang.']],
+                    ['title' => 'Ruang sosial dan perdagangan', 'body' => 'Perjalanan sungai mempertemukan warga, pedagang, keluarga, dan pengunjung. Pasar terapung memperlihatkan bagaimana fungsi transportasi dan perdagangan dapat berlangsung dalam ruang yang sama.', 'additional' => ['Di pasar terapung, perahu tidak hanya membawa pedagang menuju pasar, tetapi juga menjadi tempat menawarkan barang. Pertemuan penjual dan pembeli di perairan memperlihatkan hubungan antara mobilitas dan aktivitas ekonomi. Pengunjung dapat mengamati bagaimana ruang sungai digunakan bersama.']],
+                    ['title' => 'Perubahan dan keberlanjutan', 'body' => 'Jalan darat dan kendaraan modern memperluas pilihan mobilitas, tetapi tidak menghapus nilai sungai bagi kawasan tepian air. Keselamatan pelayaran, akses yang adil, dan kualitas lingkungan perlu dijaga bersama.', 'additional' => ['Penelitian pemetaan Pasar Terapung Lok Baintan mencatat adanya akses melalui jalur darat dan air. Kedua jalur dapat saling melengkapi. Pelestarian transportasi tradisional tidak berarti menolak perkembangan jalan darat, melainkan menjaga pilihan mobilitas yang sesuai dengan kebutuhan masyarakat.']],
                 ],
                 'insight' => 'Satu perjalanan dengan perahu dapat menghubungkan beberapa kebutuhan sekaligus: berpindah, mengantar barang, bertemu orang, dan menjaga relasi antarkampung.',
                 'connection' => 'Di Lok Baintan, sungai menjadi penghubung antara permukiman, kebun, dan Pasar Terapung. Aktivitas jual beli di jukung juga merupakan peristiwa sosial yang memperkuat budaya sungai masyarakat Banjar.',
                 'challenge' => 'Perairan yang padat, cuaca berubah, sampah terapung, dan berkurangnya minat generasi muda terhadap transportasi tradisional menjadi tantangan. Pengunjung perlu mengikuti arahan operator dan tidak mengganggu jalur perahu warga.',
+                'references' => [
+                    ['title' => 'Eksotika Pasar Terapung Lok Baintan', 'publisher' => 'Dinas Kebudayaan Kepemudaan Olahraga dan Pariwisata Kabupaten Banjar', 'description' => 'Perdagangan tradisional dan akses menuju pasar terapung.', 'url' => 'https://disbudporapar.banjarkab.go.id/eksotika-pasar-terapung-lok-baintan/'],
+                    ['title' => 'Mapping Floating Market Lok Baintan dalam Mendukung Optimalisasi Penerapan Strategi Marketing untuk Meningkatkan Pendapatan Pedagang', 'publisher' => 'Garuda, portal publikasi ilmiah', 'description' => 'Hasil penelitian mengenai akses, transportasi, dan aktivitas perdagangan.', 'url' => 'https://garuda.kemdiktisaintek.go.id/documents/detail/3971571'],
+                    ['title' => 'The wise use of wetlands', 'publisher' => 'Convention on Wetlands', 'description' => 'Prinsip pemanfaatan dan pelestarian lahan basah.', 'url' => 'https://www.ramsar.org/about/our-mission/wise-use-wetlands'],
+                ],
                 'conclusion' => 'Sungai tetap menjadi jalur kehidupan ketika fungsi transportasi, perdagangan, dan ruang sosialnya dihormati. Keberlanjutan peran itu bergantung pada sungai yang aman, bersih, dan dapat diakses masyarakat.',
             ],
             [
@@ -352,13 +362,19 @@ class PageController extends Controller
                 'image' => $images['vendor'],
                 'image_alt' => 'Pedagang membawa hasil kebun di atas jukung',
                 'sections' => [
-                    ['title' => 'Ekonomi yang dekat dengan lingkungan', 'body' => 'Hasil kebun dan olahan rumahan dapat dibawa menggunakan jukung menuju titik pertemuan. Pola ini memanfaatkan akses sungai sekaligus mengandalkan pengetahuan lokal tentang waktu, arus, dan kebutuhan pembeli.'],
-                    ['title' => 'Pasar sebagai jaringan sosial', 'body' => 'Transaksi di pasar terapung bukan hanya pertukaran barang. Sapaan, kepercayaan, dan hubungan antarpedagang membentuk jaringan sosial yang membuat ekonomi lokal tetap lentur dan berakar pada komunitas.'],
-                    ['title' => 'Wisata dan dampak lokal', 'body' => 'Kunjungan yang bertanggung jawab dapat mendukung pedagang setempat ketika dilakukan dengan wajar: membeli produk lokal, menghormati ruang kerja, dan tidak menawar secara tidak pantas atau mengganggu aktivitas perdagangan.'],
+                    ['title' => 'Ekonomi yang dekat dengan lingkungan', 'body' => 'Hasil kebun dan olahan rumahan dapat dibawa menggunakan jukung menuju titik pertemuan. Pola ini memanfaatkan akses sungai sekaligus mengandalkan pengetahuan lokal tentang waktu, arus, dan kebutuhan pembeli.', 'additional' => ['Dinas pariwisata Kabupaten Banjar menjelaskan bahwa pedagang menawarkan hasil pertanian, kebun, dan produksi rumah tangga dari atas jukung. Rangkaian kegiatan mulai dari menghasilkan barang, mengangkut, hingga menjualnya memperlihatkan keterkaitan sumber daya lingkungan dengan mata pencaharian.']],
+                    ['title' => 'Pasar sebagai jaringan sosial', 'body' => 'Transaksi di pasar terapung bukan hanya pertukaran barang. Sapaan, kepercayaan, dan hubungan antarpedagang membentuk jaringan sosial yang membuat ekonomi lokal tetap lentur dan berakar pada komunitas.', 'additional' => ['Kajian Hendraswati tentang pedagang perempuan di Lok Baintan menyoroti nilai kejujuran, kerja keras, kemandirian, dan penghargaan terhadap waktu. Nilai tersebut membantu menjelaskan bahwa keberlangsungan perdagangan juga berkaitan dengan keterampilan dan kebiasaan sosial, bukan hanya ketersediaan barang.']],
+                    ['title' => 'Wisata dan dampak lokal', 'body' => 'Kunjungan yang bertanggung jawab dapat mendukung pedagang setempat ketika dilakukan dengan wajar: membeli produk lokal, menghormati ruang kerja, dan tidak menawar secara tidak pantas atau mengganggu aktivitas perdagangan.', 'additional' => ['Pengembangan wisata dapat membuka peluang bagi pedagang, penyedia transportasi, serta usaha kecil. Namun manfaat tersebut tidak otomatis merata. Kajian mengenai ekonomi kreatif berbasis potensi lokal dan pariwisata berkelanjutan di kawasan ini memberikan dasar untuk mempertimbangkan pengembangan usaha yang melibatkan masyarakat.']],
                 ],
                 'insight' => 'Pasar terapung menunjukkan bahwa ruang ekonomi tidak selalu berupa bangunan tetap; ia dapat bergerak mengikuti ritme air, waktu, dan hubungan antarwarga.',
                 'connection' => 'Sungai Martapura menyediakan akses bagi pedagang Lok Baintan untuk membawa hasil kebun dan bertemu pembeli. Aktivitas itu mempertemukan transportasi, budaya Banjar, dan mata pencaharian dalam satu ruang lahan basah.',
                 'challenge' => 'Sampah, kualitas air yang menurun, perubahan akses, dan wisata yang tidak tertib dapat menambah beban bagi pedagang. Pengembangan wisata perlu memastikan manfaatnya kembali kepada masyarakat serta tidak mengganggu pasar sebagai ruang kerja.',
+                'references' => [
+                    ['title' => 'Eksotika Pasar Terapung Lok Baintan', 'publisher' => 'Dinas Kebudayaan Kepemudaan Olahraga dan Pariwisata Kabupaten Banjar', 'description' => 'Perdagangan tradisional dan akses menuju pasar terapung.', 'url' => 'https://disbudporapar.banjarkab.go.id/eksotika-pasar-terapung-lok-baintan/'],
+                    ['title' => 'Etos Kerja Pedagang Perempuan Pasar Terapung Lok Baintan di Sungai Martapura', 'publisher' => 'Hendraswati, Jurnal Pendidikan dan Kebudayaan', 'description' => 'Kajian nilai kerja pedagang perempuan.', 'url' => 'https://jurnaldikbud.kemendikdasmen.go.id/index.php/jpnk/id/article/view/229'],
+                    ['title' => 'Strategi Pengembangan Ekonomi Kreatif Perdesaan Berbasis Potensi Lokal untuk Meningkatkan Pendapatan di Kawasan Pasar Terapung Lok Baintan', 'publisher' => 'Ecoplan, Universitas Lambung Mangkurat', 'description' => 'Kajian pengembangan ekonomi berbasis potensi lokal.', 'url' => 'https://ecoplan.ulm.ac.id/index.php/iesp/article/view/1103'],
+                    ['title' => 'Pariwisata dan SDG8 di Pasar Terapung Lok Baintan, Kabupaten Banjar, Kalimantan Selatan', 'publisher' => 'Journal of Indonesian Tourism, Hospitality and Recreation', 'description' => 'Pariwisata berkelanjutan dan pertumbuhan ekonomi.', 'url' => 'https://ejournal-social.upi.edu/jithor/article/view/881'],
+                ],
                 'conclusion' => 'Kehidupan ekonomi Lok Baintan dibangun dari sungai, keterampilan, dan kepercayaan. Melindungi lingkungan sungai adalah bagian dari melindungi keberlanjutan mata pencaharian masyarakat.',
             ],
         ];

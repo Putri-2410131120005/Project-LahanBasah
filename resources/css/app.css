@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
 @import "tailwindcss";
 
 /* Wetland education detail pages */
@@ -9001,5 +9001,855 @@ footer .footer-invitation p {
 
   #travel-planner .lb-payment-methods [data-payment-more] {
     grid-column: 1 / -1;
+  }
+}
+
+
+/* Pesona Lahan Basah — editorial layout, scoped to this page. */
+
+.page-lahan-basah {
+  --wetland-ink: #173e34;
+  --wetland-muted: #465950;
+  --wetland-line: #d7dfd1;
+  font-family: "Lora", Georgia, serif;
+}
+
+.page-lahan-basah :is(h1, h2, h3, h4, p, a, button, li, span, figcaption, b, strong, small) {
+  font-family: "Lora", Georgia, serif;
+}
+
+.page-lahan-basah :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.page-lahan-basah :is(p, li) {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: none;
+  word-spacing: normal;
+  line-height: 1.8;
+}
+
+.page-lahan-basah :is(.organism-grid, .conservation-grid) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.page-lahan-basah :is(.organism-grid, .conservation-grid) article {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--wetland-line);
+  background: #fffefa;
+  box-shadow: none;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-lahan-basah :is(.organism-grid, .conservation-grid):has(article.is-open) article {
+  align-self: start;
+}
+
+.page-lahan-basah .organism-grid article>img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 11px 11px 0 0;
+}
+
+.page-lahan-basah .organism-grid article>div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.page-lahan-basah .organism-grid article>div>span:first-child {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 11px;
+  padding: 5px 10px;
+}
+
+.page-lahan-basah :is(.organism-grid, .conservation-grid) article h3 {
+  font: 600 23px/1.35 "Lora", Georgia, serif;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.page-lahan-basah :is(.organism-grid, .conservation-grid) article p {
+  flex: initial;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0 0 18px;
+  max-width: none;
+  color: var(--wetland-muted);
+}
+
+.page-lahan-basah .conservation-grid article {
+  padding: 24px;
+}
+
+.page-lahan-basah .conservation-grid article>svg {
+  margin: 0 0 15px;
+}
+
+.page-lahan-basah .organism-toggle {
+  width: 100%;
+  margin: auto 0 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #72917d;
+  border-radius: 7px;
+  background: #edf2e9;
+  color: var(--wetland-ink);
+  font: 600 13px/1.5 "Lora", Georgia, serif;
+}
+
+.page-lahan-basah .organism-toggle:is(:hover, [aria-expanded="true"]) {
+  background: #173e34;
+  color: #fff;
+}
+
+.page-lahan-basah .organism-extra[aria-hidden="true"] {
+  display: none;
+}
+
+.page-lahan-basah .organism-extra[aria-hidden="false"] {
+  display: block;
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--wetland-line);
+}
+
+.page-lahan-basah .organism-extra p {
+  margin-bottom: 12px !important;
+}
+
+.page-lahan-basah .organism-extra p:last-child {
+  margin-bottom: 0 !important;
+}
+
+@media(max-width:960px) {
+  .page-lahan-basah :is(.organism-grid, .conservation-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .page-lahan-basah :is(.organism-grid, .conservation-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Compact lesson accordion */
+.page-lahan-basah .wetland-lesson-hero .page-hero-overlay {
+  background: linear-gradient(90deg, rgba(0, 0, 0, .76), rgba(0, 0, 0, .45) 65%, rgba(0, 0, 0, .23));
+}
+
+.page-lahan-basah .wetland-lesson-hero .page-hero h1,
+.page-lahan-basah .wetland-lesson-hero .page-hero p {
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .6);
+}
+
+.page-lahan-basah .wetland-lesson-hero .page-hero {
+  height: auto;
+  min-height: clamp(340px, 35vw, 490px);
+  display: flex;
+}
+
+.page-lahan-basah .wetland-lesson-hero .page-hero-content {
+  height: auto;
+  padding-block: 64px;
+}
+
+.page-lahan-basah .wetland-lesson-hero h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.page-lahan-basah .wetland-editorial {
+  width: min(960px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: 30px 46px;
+}
+
+.page-lahan-basah .wetland-reading-grid {
+  display: block;
+  min-width: 0;
+}
+
+.page-lahan-basah .wetland-reading {
+  width: 100%;
+  min-width: 0;
+}
+
+.page-lahan-basah .reading-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 12px 18px;
+  border: 1px solid #173e34;
+  border-radius: 8px;
+  background: #173e34;
+  color: #fff;
+  font: 600 14px/1.5 Lora, Georgia, serif;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.page-lahan-basah .reading-back:hover {
+  background: #285c4b;
+  color: #fff;
+}
+
+.page-lahan-basah .reading-accordion {
+  display: grid;
+  gap: 10px;
+}
+
+.page-lahan-basah .reading-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #d5ded0;
+  border-radius: 10px;
+  background: #fffefa;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+
+.page-lahan-basah .reading-item>summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  min-height: 60px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 clamp(16px, 1.7vw, 19px)/1.45 Lora, Georgia, serif;
+  color: #173e34;
+  text-align: left;
+}
+
+.page-lahan-basah .reading-item>summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-lahan-basah .reading-item>summary::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid #c5d4c5;
+  border-radius: 7px;
+  background: #edf2e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23173e34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center no-repeat;
+}
+
+.page-lahan-basah .reading-item[open]>summary::after {
+  transform: rotate(180deg);
+}
+
+.page-lahan-basah .reading-item>summary:hover,
+.page-lahan-basah .reading-item[open]>summary {
+  background: #e8eddf;
+}
+
+.page-lahan-basah .reading-item>summary:focus-visible,
+.page-lahan-basah .reading-nav-button:focus-visible,
+.page-lahan-basah .reading-back:focus-visible {
+  outline: 2px solid #527860;
+  outline-offset: -3px;
+}
+
+.page-lahan-basah .reading-body {
+  padding: 16px 20px 20px;
+  border-top: 1px solid #d5ded0;
+}
+
+.page-lahan-basah .reading-body :is(p, li),
+.page-lahan-basah .reading-callout p {
+  font: 400 16px/1.8 Lora, Georgia, serif;
+  color: #465950;
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+
+.page-lahan-basah .reading-body p+p,
+.page-lahan-basah .reading-body li+li {
+  margin-top: 10px;
+}
+
+.page-lahan-basah .reading-body ul {
+  list-style: disc outside;
+  padding-left: 22px;
+  margin: 12px 0 0;
+}
+
+.page-lahan-basah .reading-highlights {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.page-lahan-basah .reading-callout {
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid #d5ded0;
+}
+
+.page-lahan-basah .reading-callout h2 {
+  font: 600 21px/1.45 Lora, Georgia, serif;
+  margin: 0 0 10px;
+  color: #173e34;
+}
+
+.page-lahan-basah .reading-insight {
+  background: #e8eddf;
+}
+
+.page-lahan-basah .reading-connection {
+  background: #173e34;
+  border-color: #173e34;
+}
+
+.page-lahan-basah .reading-connection :is(h2, p) {
+  color: #fffefa;
+}
+
+/* Consistent lesson navigation; independent of global next/previous classes. */
+.page-lahan-basah .reading-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.page-lahan-basah .reading-navigation .reading-nav-button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #173e34;
+  border-radius: 10px;
+  background: #173e34;
+  color: #fffefa;
+  text-decoration: none;
+}
+
+.page-lahan-basah .reading-navigation .lesson-prev {
+  grid-column: 1;
+}
+
+.page-lahan-basah .reading-navigation .lesson-next {
+  grid-column: 2;
+}
+
+.page-lahan-basah .reading-navigation .reading-nav-button:hover {
+  background: #285c4b;
+}
+
+.page-lahan-basah .reading-nav-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  text-align: left;
+}
+
+.page-lahan-basah .reading-nav-copy small {
+  color: #e5c78f;
+  font: 500 12px/1.4 Lora, Georgia, serif;
+  text-align: inherit;
+}
+
+.page-lahan-basah .reading-nav-copy strong {
+  color: #fffefa;
+  font: 600 15px/1.5 Lora, Georgia, serif;
+  overflow-wrap: break-word;
+  text-align: inherit;
+}
+
+.page-lahan-basah .lesson-next .reading-nav-copy {
+  text-align: right;
+}
+
+.page-lahan-basah .reading-nav-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 8px;
+  background: #d4b47b;
+  color: #173e34;
+}
+
+.page-lahan-basah .reading-nav-arrow svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.page-lahan-basah .reading-insight h2 {
+  color: #80551e;
+}
+
+.page-lahan-basah .reading-connection h2 {
+  color: #efd19a;
+}
+
+.page-lahan-basah .reading-connection p {
+  color: #fffefa;
+  font-weight: 400;
+}
+
+.page-lahan-basah .reading-sources {
+  list-style: decimal outside;
+  padding-left: 24px;
+  margin: 16px 0 0;
+}
+
+.page-lahan-basah .reading-sources li {
+  padding: 0 0 12px 4px;
+  border-bottom: 1px solid #d5ded0;
+}
+
+.page-lahan-basah .reading-sources li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.page-lahan-basah .reading-sources a {
+  color: #245b48;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.page-lahan-basah .reading-sources li p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+@media(max-width:600px) {
+  .page-lahan-basah .reading-navigation {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .page-lahan-basah .reading-navigation .lesson-next {
+    grid-column: 1
+  }
+
+  .page-lahan-basah .reading-navigation .reading-nav-button {
+    min-height: 96px
+  }
+}
+
+@media(max-width:600px) {
+  .page-lahan-basah .wetland-editorial {
+    width: calc(100% - 28px);
+    padding-block: 22px 32px
+  }
+
+  .page-lahan-basah .reading-item>summary {
+    padding: 14px
+  }
+
+  .page-lahan-basah .reading-body,
+  .page-lahan-basah .reading-callout {
+    padding: 16px
+  }
+
+  .page-lahan-basah .reading-body :is(p, li),
+  .page-lahan-basah .reading-callout p {
+    font-size: 15px
+  }
+
+  .page-lahan-basah .wetland-lesson-hero .page-hero-content {
+    padding-block: 45px
+  }
+}
+
+/* Payment presentation: scoped to the existing travel planner only. */
+#travel-planner .lb-provider-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+
+#travel-planner .lb-provider-mark svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+
+#travel-planner .lb-method-choice-grid .button {
+  min-height: 68px;
+  padding: 10px;
+  white-space: normal;
+}
+
+#travel-planner .lb-pay-credential {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  background: #fffefa;
+  border: 1px solid #d2decf;
+  border-radius: 12px;
+  padding: 20px 12px;
+  margin: 14px 0;
+}
+
+#travel-planner .lb-pay-credential>svg {
+  width: 64px;
+  height: 64px;
+  color: #527860;
+}
+
+#travel-planner .lb-pay-credential>span {
+  font-size: 14px;
+  color: #556955;
+}
+
+#travel-planner .lb-pay-credential button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+#travel-planner .lb-instruction {
+  background: #fffefa;
+  border: 1px solid #d2decf;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+#travel-planner .lb-instruction summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+#travel-planner .lb-instruction summary::-webkit-details-marker {
+  display: none;
+}
+
+#travel-planner .lb-instruction[open] summary {
+  background: #e6ecde;
+}
+
+#travel-planner .lb-instruction[open] summary svg {
+  transform: rotate(180deg);
+}
+
+#travel-planner .lb-instruction ol {
+  list-style: none;
+  counter-reset: payment-step;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 0;
+}
+
+#travel-planner .lb-instruction li {
+  counter-increment: payment-step;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+#travel-planner .lb-instruction li::before {
+  content: counter(payment-step);
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #173e34;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#travel-planner .lb-ticket-confirmed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#travel-planner .lb-ticket-confirmed small {
+  font-weight: 400;
+}
+
+#travel-planner .lb-preview-check {
+  flex: none;
+  animation: lb-preview-pop .45s ease-out both;
+}
+
+#travel-planner .lb-preview-check path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: lb-preview-draw .55s .25s ease forwards;
+}
+
+@keyframes lb-preview-pop {
+  from {
+    transform: scale(.6);
+    opacity: 0
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1
+  }
+}
+
+@keyframes lb-preview-draw {
+  to {
+    stroke-dashoffset: 0
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  #travel-planner .lb-preview-check,
+  #travel-planner .lb-preview-check path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* QRIS Sandbox payment confirmation */
+#travel-planner .lb-payment-qr {
+  width: min(250px, 100%);
+  height: auto;
+  object-fit: contain;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+#travel-planner .lb-payment-success-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 35, 28, .65);
+}
+
+#travel-planner .lb-payment-success-box {
+  width: min(100%, 380px);
+  padding: 28px;
+  border-radius: 18px;
+  background: #faf7ef;
+  text-align: center;
+  color: #173e34;
+  box-shadow: 0 16px 50px #0003;
+}
+
+#travel-planner .lb-payment-success-box svg {
+  display: block;
+  margin: 0 auto 12px;
+  animation: lbPayPop .45s ease-out both;
+}
+
+#travel-planner .lb-payment-success-box svg path {
+  stroke-dasharray: 65;
+  stroke-dashoffset: 65;
+  animation: lbPayDraw .5s .35s ease forwards;
+}
+
+#travel-planner .lb-payment-success-box .button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+@keyframes lbPayPop {
+  from {
+    transform: scale(.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lbPayDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  #travel-planner .lb-payment-success-box svg,
+  #travel-planner .lb-payment-success-box svg path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Payment details — scoped to the booking dialog */
+#travel-planner .lb-provider-logo {
+  width: 76px;
+  height: 32px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 5px;
+  padding: 3px;
+}
+
+#travel-planner .lb-provider-logo[hidden],
+#travel-planner .lb-provider-fallback[hidden] {
+  display: none !important;
+}
+
+#travel-planner .lb-method-choice-grid .button {
+  min-height: 64px;
+}
+
+#travel-planner .lb-payment-expiry {
+  display: grid;
+  gap: 5px;
+  background: #e7edde;
+  border: 1px solid #c6d3bd;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+#travel-planner .lb-payment-expiry strong {
+  font-size: clamp(16px, 3vw, 24px);
+  font-variant-numeric: tabular-nums;
+  color: #80551e;
+}
+
+#travel-planner .lb-payment-failed {
+  background: #fff0e9;
+  color: #843b2c;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Final payment chooser: logo-only buttons with accessible labels. */
+#travel-planner .lb-payment-panel .lb-payment-methods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#travel-planner .lb-payment-panel .lb-payment-methods [data-payment-more] {
+  grid-column: auto;
+}
+
+#travel-planner .lb-payment-panel .lb-provider-logo {
+  width: min(124px, 100%);
+  height: 42px;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+}
+
+#travel-planner .lb-payment-panel .lb-provider-mark.has-logo .lb-provider-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#travel-planner .lb-payment-panel .lb-method-choice-grid .button {
+  min-height: 72px;
+  position: relative;
+  background: #fffefa;
+  color: #173e34;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+
+#travel-planner .lb-payment-panel .lb-method-choice-grid .button:hover {
+  background: #edf2e7;
+  border-color: #73927b;
+}
+
+#travel-planner .lb-payment-panel .lb-method-choice-grid .button[aria-pressed="true"] {
+  background: #e2ebdc;
+  color: #173e34;
+  border-color: #527860;
+  box-shadow: inset 0 0 0 1px #527860;
+}
+
+#travel-planner .lb-payment-panel .lb-method-choice-grid .button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #173e34;
+  border-bottom: 2px solid #173e34;
+  transform: rotate(45deg);
+}
+
+#travel-planner .lb-qris-alternative {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #e6ecde;
+  border-radius: 10px;
+  color: #173e34;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+#travel-planner .lb-qris-alternative svg {
+  flex: 0 0 24px;
+}
+
+@media(max-width:370px) {
+  #travel-planner .lb-payment-panel .lb-payment-methods {
+    grid-template-columns: 1fr;
   }
 }

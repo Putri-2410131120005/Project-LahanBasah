@@ -1,41 +1,95 @@
 @extends('layouts.app')
 @section('title', $lesson['title'])
 @section('content')
-    <section class="wetland-detail-hero" style="background-image:linear-gradient(90deg,rgba(10,37,31,.88),rgba(10,37,31,.2)),url('{{ $lesson['image'] }}')">
-        <div class="shell wetland-detail-hero-content">
-            <x-eyebrow light>Edukasi Lahan Basah</x-eyebrow><span class="detail-number">{{ $lesson['number'] }}</span>
-            <h1>{{ $lesson['title'] }}</h1><p>{{ $lesson['intro'] }}</p>
-        </div>
-    </section>
-    <main class="section shell wetland-detail-main">
-        <div class="wetland-detail-layout">
-            <article class="wetland-article">
-                <section id="pengantar" class="detail-card detail-intro"><p class="detail-lead">Materi ini mengajak kita melihat hubungan antara lingkungan lahan basah, Sungai Martapura, dan kehidupan masyarakat Lok Baintan secara lebih dekat.</p></section>
-                @foreach ($lesson['sections'] as $section)
-                    <section id="materi-{{ $loop->iteration }}" class="detail-card"><h2>{{ $section['title'] }}</h2><p>{{ $section['body'] }}</p></section>
-                @endforeach
-                <section id="tahukah-kamu" class="insight-card"><x-eyebrow>Tahukah Kamu?</x-eyebrow><p>{{ $lesson['insight'] }}</p></section>
-                <section id="kaitan-lok-baintan" class="connection-card"><x-eyebrow>Kaitannya dengan Kehidupan Masyarakat Lok Baintan</x-eyebrow><p>{{ $lesson['connection'] }}</p></section>
-                <section id="pelestarian" class="detail-card"><h2>Tantangan dan upaya pelestarian</h2><p>{{ $lesson['challenge'] }}</p><p>Langkah yang dapat dilakukan antara lain mengurangi sampah sekali pakai, menjaga tepian sungai, mengikuti aturan keselamatan, menghormati ruang pedagang, dan mendukung wisata yang manfaatnya dirasakan masyarakat setempat.</p></section>
-                <section id="kesimpulan" class="detail-card"><h2>Kesimpulan</h2><p>{{ $lesson['conclusion'] }}</p></section>
-                <section id="referensi" class="detail-card references"><h2>Sumber dan Referensi</h2><p class="reference-note">Struktur referensi disiapkan untuk dilengkapi setelah verifikasi akademik dan lapangan.</p><ul><li>Definisi dan prinsip lahan basah - Ramsar Convention on Wetlands (perlu verifikasi tautan dan tanggal akses).</li><li>Data kondisi Sungai Martapura dan Lok Baintan - sumber pemerintah daerah atau publikasi penelitian setempat (perlu verifikasi).</li><li>Observasi aktivitas pasar dan transportasi sungai - dokumentasi lapangan dengan izin (perlu dilengkapi).</li></ul></section>
-            </article>
-            <aside class="wetland-detail-aside">
-                <figure class="sidebar-card"><img src="{{ $lesson['image'] }}" alt="{{ $lesson['image_alt'] }}"><figcaption>Visual pendukung materi {{ $lesson['number'] }}.</figcaption></figure>
-                <nav class="lesson-outline sidebar-card" aria-labelledby="outline-title">
-                    <h2 id="outline-title">Dalam Materi Ini</h2>
-                    <a href="#pengantar">Pengantar materi</a>
+    <div class="wetland-lesson-hero">
+        <x-page-hero label="Pesona Lahan Basah" :title="$lesson['title']" :text="$lesson['intro']" :image="$lesson['image']" />
+    </div>
+    <div class="wetland-editorial">
+        <div class="wetland-reading-grid">
+            <article class="wetland-reading">
+                <a class="button reading-back" href="{{ route('wetlands') }}">Kembali ke Pesona Lahan Basah</a>
+                <div class="reading-accordion">
+                    <details id="pengantar" class="reading-item ">
+                        <summary>Pengantar materi</summary>
+                        <div class="reading-body">
+                            <p class="detail-lead">Materi ini mengajak kita melihat hubungan antara lingkungan lahan basah,
+                                Sungai Martapura, dan kehidupan masyarakat Lok Baintan secara lebih dekat.</p>
+                        </div>
+                    </details>
                     @foreach ($lesson['sections'] as $section)
-                        <a href="#materi-{{ $loop->iteration }}">{{ $section['title'] }}</a>
+                        <details id="materi-{{ $loop->iteration }}" class="reading-item ">
+                            <summary>{{ $section['title'] }}</summary>
+                            <div class="reading-body">
+                                <p>{{ $section['body'] }}</p>
+                                @foreach ($section['additional'] ?? [] as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            </div>
+                        </details>
                     @endforeach
-                    <a href="#tahukah-kamu">Tahukah Kamu?</a><a href="#kaitan-lok-baintan">Kaitannya dengan Lok Baintan</a><a href="#pelestarian">Tantangan dan pelestarian</a><a href="#kesimpulan">Kesimpulan</a><a href="#referensi">Sumber dan Referensi</a>
-                </nav>
-                <a class="button primary" href="{{ route('wetlands') }}">Kembali</a>
-            </aside>
+                    <details id="pelestarian" class="reading-item ">
+                        <summary>Tantangan dan upaya pelestarian</summary>
+                        <div class="reading-body">
+                            <p>{{ $lesson['challenge'] }}</p>
+                            <p>Langkah yang dapat dilakukan antara lain mengurangi sampah sekali pakai, menjaga tepian
+                                sungai, mengikuti aturan keselamatan, menghormati ruang pedagang, dan mendukung wisata yang
+                                manfaatnya dirasakan masyarakat setempat.</p>
+                        </div>
+                    </details>
+                    <details id="kesimpulan" class="reading-item ">
+                        <summary>Kesimpulan</summary>
+                        <div class="reading-body">
+                            <p>{{ $lesson['conclusion'] }}</p>
+                        </div>
+                    </details>
+                    <details id="referensi" class="reading-item ">
+                        <summary>Sumber dan Referensi</summary>
+                        <div class="reading-body">
+                            <p class="reference-note">Bacaan pendukung untuk memahami materi ini. Pilih judul sumber untuk
+                                membuka publikasi aslinya.</p>
+                            <ol class="reading-sources">
+                                @foreach ($lesson['references'] as $reference)
+                                    <li><a href="{{ $reference['url'] }}" target="_blank"
+                                            rel="noopener noreferrer">{{ $reference['title'] }}</a>
+                                        <p>{{ $reference['publisher'] }} · {{ $reference['description'] }}</p>
+                                    </li>
+                                @endforeach
+                            </ol>
+                        </div>
+                    </details>
+                </div>
+                <div class="reading-highlights">
+                    <section id="tahukah-kamu" class="reading-callout reading-insight">
+                        <h2>Tahukah Kamu?</h2>
+                        <p>{{ $lesson['insight'] }}</p>
+                    </section>
+                    <section id="kaitan-lok-baintan" class="reading-callout reading-connection">
+                        <h2>Kaitannya dengan Kehidupan Masyarakat Lok Baintan</h2>
+                        <p>{{ $lesson['connection'] }}</p>
+                    </section>
+                </div>
+            </article>
         </div>
-        <nav class="lesson-navigation" aria-label="Navigasi materi">
-            @if ($previousLesson)<a href="{{ route('wetlands.detail', $previousLesson['slug']) }}"><span>Materi Sebelumnya</span>{{ $previousLesson['title'] }}</a>@else<div></div>@endif
-            @if ($nextLesson)<a class="next" href="{{ route('wetlands.detail', $nextLesson['slug']) }}"><span>Materi Selanjutnya</span>{{ $nextLesson['title'] }}</a>@endif
-        </nav>
-    </main>
+        <div class="reading-navigation" role="navigation" aria-label="Navigasi materi">
+            @if ($previousLesson)
+                <a class="reading-nav-button lesson-prev"
+                    href="{{ route('wetlands.detail', $previousLesson['slug']) }}"><span class="reading-nav-arrow"
+                        aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5m7 7-7-7 7-7" />
+                        </svg></span><span class="reading-nav-copy"><small>Materi
+                            sebelumnya</small><strong>{{ $previousLesson['title'] }}</strong></span></a>
+            @endif
+            @if ($nextLesson)
+                <a class="reading-nav-button lesson-next" href="{{ route('wetlands.detail', $nextLesson['slug']) }}"><span
+                        class="reading-nav-copy"><small>Materi
+                            selanjutnya</small><strong>{{ $nextLesson['title'] }}</strong></span><span
+                        class="reading-nav-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg></span></a>
+            @endif
+        </div>
+    </div>
 @endsection

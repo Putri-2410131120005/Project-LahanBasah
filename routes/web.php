@@ -26,3 +26,6 @@ Route::post('/moderator/komentar', [CommentController::class, 'moderate'])
     ->name('comments.moderate');
 Route::delete('/moderator/komentar/sesi', [CommentController::class, 'endModeration'])
     ->name('comments.moderate.end');
+
+Route::post('/booking/payment', [\App\Http\Controllers\BookingPaymentController::class, 'store'])->middleware('throttle:10,1');
+Route::get('/booking/payment/{code}', [\App\Http\Controllers\BookingPaymentController::class, 'status'])->middleware('throttle:30,1');
